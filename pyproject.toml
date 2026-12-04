@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backend-engineering-challenge-python"
+version = "1.0.0"
+description = "90-minute backend assessment — Python/FastAPI/PostgreSQL"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.12",
+  "uvicorn==0.55.0",
+  "psycopg[binary]==3.3.9",
+  "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest==9.2.0",
+  "httpx==0.29.0",
+  "anyio==4.16.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
